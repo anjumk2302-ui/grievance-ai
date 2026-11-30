@@ -1,0 +1,488 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GrievanceAI | Smart Complaint Intelligence</title>
+
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: Arial, sans-serif;
+}
+
+body {
+  background: #f3f6fc;
+  color: #1e293b;
+}
+
+header {
+  background: #142b50;
+  color: white;
+  padding: 22px;
+}
+
+header h1 {
+  font-size: 25px;
+}
+
+header p {
+  color: #cbd5e1;
+  margin-top: 7px;
+}
+
+nav {
+  background: white;
+  padding: 15px;
+  display: flex;
+  gap: 20px;
+  flex-wrap: wrap;
+  border-bottom: 1px solid #ddd;
+}
+
+nav a {
+  color: #2454a4;
+  text-decoration: none;
+  font-weight: bold;
+}
+
+.container {
+  max-width: 1100px;
+  margin: auto;
+  padding: 22px;
+}
+
+.hero {
+  background: linear-gradient(120deg,#2454a4,#13a5a5);
+  color: white;
+  padding: 28px;
+  border-radius: 14px;
+  margin-bottom: 22px;
+}
+
+.hero h2 {
+  margin-bottom: 10px;
+}
+
+.stats {
+  display: grid;
+  grid-template-columns: repeat(auto-fit,minmax(150px,1fr));
+  gap: 15px;
+  margin-bottom: 22px;
+}
+
+.stat, .panel {
+  background: white;
+  padding: 20px;
+  border-radius: 12px;
+  box-shadow: 0 3px 12px #0000000a;
+}
+
+.stat h3 {
+  font-size: 27px;
+  color: #2454a4;
+  margin-bottom: 7px;
+}
+
+.panel {
+  margin-bottom: 22px;
+}
+
+.panel h2 {
+  margin-bottom: 17px;
+  font-size: 20px;
+}
+
+input, select, textarea {
+  width: 100%;
+  padding: 12px;
+  margin: 8px 0 15px;
+  border: 1px solid #cbd5e1;
+  border-radius: 7px;
+  font-size: 15px;
+  background: white;
+}
+
+textarea {
+  min-height: 100px;
+  resize: vertical;
+}
+
+label {
+  font-weight: bold;
+  font-size: 14px;
+}
+
+button {
+  border: none;
+  border-radius: 7px;
+  padding: 12px 20px;
+  background: #2454a4;
+  color: white;
+  font-size: 15px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+button:hover {
+  background: #173c7a;
+}
+
+.result {
+  display: none;
+  background: #e9f7f5;
+  border-left: 5px solid #13a5a5;
+  padding: 18px;
+  border-radius: 8px;
+  margin-top: 18px;
+  line-height: 1.8;
+}
+
+.complaint {
+  border: 1px solid #e2e8f0;
+  padding: 15px;
+  border-radius: 9px;
+  margin: 12px 0;
+  line-height: 1.7;
+  overflow-wrap: anywhere;
+}
+
+.tag {
+  display: inline-block;
+  background: #e0edff;
+  color: #2454a4;
+  padding: 4px 9px;
+  border-radius: 20px;
+  font-size: 12px;
+  margin-top: 6px;
+}
+
+.small {
+  color: #64748b;
+  font-size: 13px;
+}
+
+footer {
+  background: #142b50;
+  color: white;
+  text-align: center;
+  padding: 22px;
+  margin-top: 30px;
+}
+
+@media(max-width:600px) {
+  .container { padding: 14px; }
+  .hero { padding: 20px; }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <h1>🤖 GrievanceAI</h1>
+  <p>Smart Complaint Analysis & Prevention System</p>
+</header>
+
+<nav>
+  <a href="#dashboard">Dashboard</a>
+  <a href="#add">Add Complaint</a>
+  <a href="#analysis">AI Analysis</a>
+  <a href="#records">Complaints</a>
+</nav>
+
+<div class="container">
+
+<section class="hero">
+  <h2>Welcome to GrievanceAI</h2>
+  <p>Detect repeated complaints, discover possible root causes
+  and improve public service delivery with intelligent analysis.</p>
+</section>
+
+<section class="stats" id="dashboard">
+  <div class="stat">
+    <h3 id="total">0</h3>
+    <p>Total Complaints</p>
+  </div>
+
+  <div class="stat">
+    <h3 id="repeated">0</h3>
+    <p>Repeated Complaints</p>
+  </div>
+
+  <div class="stat">
+    <h3 id="departments">0</h3>
+    <p>Categories</p>
+  </div>
+
+  <div class="stat">
+    <h3 id="resolved">0</h3>
+    <p>Marked Resolved</p>
+  </div>
+</section>
+
+<section class="panel" id="add">
+  <h2>📝 Register a Complaint</h2>
+
+  <form id="complaintForm">
+
+    <label>Complaint Category</label>
+    <select id="category" required>
+      <option value="">Select Category</option>
+      <option>Water Supply</option>
+      <option>Electricity</option>
+      <option>Road Maintenance</option>
+      <option>Sanitation</option>
+      <option>Public Transport</option>
+      <option>Other</option>
+    </select>
+
+    <label>District / Area</label>
+    <input id="area" type="text"
+      placeholder="Enter district or area" required>
+
+    <label>Complaint Description</label>
+    <textarea id="description"
+      placeholder="Describe your complaint..."
+      required></textarea>
+
+    <button type="submit">Submit Complaint</button>
+  </form>
+
+  <div class="result" id="submissionResult"></div>
+</section>
+
+<section class="panel" id="analysis">
+  <h2>🧠 Complaint Intelligence Analysis</h2>
+  <p class="small">
+    Analyze complaint patterns and identify possible service issues.
+  </p>
+  <br>
+  <button onclick="analyzeComplaints()">Analyze Complaints</button>
+
+  <div class="result" id="analysisResult"></div>
+</section>
+
+<section class="panel" id="records">
+  <h2>📋 Complaint Records</h2>
+  <div id="complaintList">
+    <p class="small">No complaints registered yet.</p>
+  </div>
+</section>
+
+</div>
+
+<footer>
+  <h3>GrievanceAI</h3>
+  <p>Technology for Better Public Service Delivery</p>
+  <p class="small">PromptWars × DevLinkHub Project</p>
+</footer>
+
+<script>
+
+let complaints = JSON.parse(
+  localStorage.getItem("grievanceData") || "[]"
+);
+
+function saveData() {
+  localStorage.setItem(
+    "grievanceData",
+    JSON.stringify(complaints)
+  );
+}
+
+function escapeHTML(value) {
+  return String(value).replace(/[&<>"']/g, char => ({
+    "&": "&amp;",
+    "<": "&lt;",
+    ">": "&gt;",
+    '"': "&quot;",
+    "'": "&#039;"
+  })[char]);
+}
+
+function updateDashboard() {
+  document.getElementById("total").textContent =
+    complaints.length;
+
+  document.getElementById("repeated").textContent =
+    complaints.filter(c => c.repeated).length;
+
+  document.getElementById("departments").textContent =
+    new Set(complaints.map(c => c.category)).size;
+
+  document.getElementById("resolved").textContent =
+    complaints.filter(c => c.resolved).length;
+
+  showComplaints();
+}
+
+function showComplaints() {
+  const list = document.getElementById("complaintList");
+
+  if (complaints.length === 0) {
+    list.innerHTML = "<p class='small'>No complaints registered yet.</p>";
+    return;
+  }
+
+  list.innerHTML = complaints.slice().reverse().map(c => `
+    <div class="complaint">
+      <strong>${escapeHTML(c.category)}</strong>
+      <span class="tag">${c.repeated ? "Repeated Pattern" : "New Complaint"}</span>
+      <p><b>Area:</b> ${escapeHTML(c.area)}</p>
+      <p><b>Description:</b> ${escapeHTML(c.description)}</p>
+      <p class="small">${escapeHTML(c.date)}</p>
+      <p><b>Status:</b> ${c.resolved ? "Resolved" : "Under Review"}</p>
+      ${!c.resolved ? `<button onclick="markResolved(${c.id})">Mark Resolved</button>` : ""}
+    </div>
+  `).join("");
+}
+
+function normalize(text) {
+  return text.toLowerCase().replace(/[^\p{L}\p{N}\s]/gu, " ")
+    .replace(/\s+/g, " ").trim();
+}
+
+function similar(a, b) {
+  const wordsA = new Set(normalize(a).split(" "));
+  const wordsB = new Set(normalize(b).split(" "));
+  wordsA.delete("");
+  wordsB.delete("");
+
+  const common = [...wordsA].filter(w => wordsB.has(w)).length;
+  const total = new Set([...wordsA, ...wordsB]).size;
+
+  return total > 0 && common / total >= 0.35;
+}
+
+document.getElementById("complaintForm")
+.addEventListener("submit", function(e) {
+  e.preventDefault();
+
+  const category = document.getElementById("category").value;
+  const area = document.getElementById("area").value.trim();
+  const description = document.getElementById("description").value.trim();
+
+  const duplicate = complaints.some(c =>
+    c.category === category &&
+    normalize(c.area) === normalize(area) &&
+    similar(c.description, description)
+  );
+
+  const complaint = {
+    id: Date.now(),
+    category,
+    area,
+    description,
+    date: new Date().toLocaleString(),
+    repeated: duplicate,
+    resolved: false
+  };
+
+  complaints.push(complaint);
+  saveData();
+  updateDashboard();
+
+  const message = document.getElementById("submissionResult");
+  message.style.display = "block";
+
+  message.innerHTML = duplicate
+    ? "<b>⚠ Similar complaint detected!</b><br>This complaint may be part of a recurring issue. It needs human review."
+    : "<b>✓ Complaint registered successfully!</b><br>The complaint has been added for analysis.";
+
+  this.reset();
+});
+
+function analyzeComplaints() {
+  const result = document.getElementById("analysisResult");
+  result.style.display = "block";
+
+  if (complaints.length === 0) {
+    result.innerHTML = "Please register complaints before running analysis.";
+    return;
+  }
+
+  const groups = {};
+
+  complaints.forEach(c => {
+    const key = c.category + "|" + normalize(c.area);
+
+    if (!groups[key]) {
+      groups[key] = {
+        category: c.category,
+        area: c.area,
+        count: 0
+      };
+    }
+
+    groups[key].count++;
+  });
+
+  const patterns = Object.values(groups)
+    .filter(g => g.count >= 2)
+    .sort((a,b) => b.count - a.count);
+
+  const total = complaints.length;
+
+  const suggestions = {
+    "Water Supply": "Inspect pipelines, water distribution and supply schedules.",
+    "Electricity": "Inspect power lines, transformers and maintenance records.",
+    "Road Maintenance": "Review road conditions, drainage and repair schedules.",
+    "Sanitation": "Review waste collection schedules and sanitation services.",
+    "Public Transport": "Review route coverage, vehicle availability and schedules.",
+    "Other": "Review the complaint details and consult the responsible department."
+  };
+
+  let html = `
+    <h3>📊 Analysis Summary</h3>
+    <p>Total complaints analyzed: <b>${total}</b></p>
+    <p>Recurring area/category patterns: <b>${patterns.length}</b></p>
+    <br>
+    <h3>🔍 Possible Root Causes & Recommendations</h3>
+  `;
+
+  if (patterns.length === 0) {
+    html += "<p>No repeated area/category patterns found in the current records.</p>";
+  } else {
+    patterns.forEach(p => {
+      html += `
+        <div class="complaint">
+          <b>${escapeHTML(p.category)}</b>
+          <p>Area: ${escapeHTML(p.area)}</p>
+          <p>Related complaints: ${p.count}</p>
+          <p><b>Possible cause to investigate:</b>
+          Repeated service-delivery issue in this area.</p>
+          <p><b>Preventive suggestion:</b>
+          ${escapeHTML(suggestions[p.category])}</p>
+        </div>
+      `;
+    });
+  }
+
+  html += `
+    <br><p><b>Important:</b> These are preliminary rule-based findings,
+    not verified causes. Officers should review the evidence before
+    taking action.</p>
+  `;
+
+  result.innerHTML = html;
+}
+
+function markResolved(id) {
+  const complaint = complaints.find(c => c.id === id);
+
+  if (complaint) {
+    complaint.resolved = true;
+    saveData();
+    updateDashboard();
+  }
+}
+
+updateDashboard();
+
+</script>
+</body>
+</html>
