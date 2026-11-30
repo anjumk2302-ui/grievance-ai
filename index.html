@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -708,4 +707,24 @@ function renderBars(elementId, entries) {
 }
 
 function renderCharts() {
-  cons
+  const categories = {};
+  const areas = {};
+
+  complaints.forEach(c => {
+    categories[c.category] = (categories[c.category] || 0) + 1;
+    areas[c.area] = (areas[c.area] || 0) + 1;
+  });
+
+  renderBars("categoryChart",
+    Object.entries(categories)
+      .map(([label, count]) => ({label, count}))
+      .sort((a,b) => b.count-a.count)
+  );
+
+  renderBars("areaChart",
+    Object.entries(areas)
+      .map(([label, count]) => ({label, count}))
+      .sort((a,b) => b.count-a.count)
+      .slice(0,6)
+  );
+  }
