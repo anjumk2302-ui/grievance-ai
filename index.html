@@ -707,7 +707,7 @@ function renderBars(elementId, entries) {
 }
 
 function renderCharts() {
-    const categories = {};
+      const categories = {};
   const areas = {};
 
   complaints.forEach(c => {
@@ -716,15 +716,14 @@ function renderCharts() {
   });
 
   renderBars("categoryChart",
-    Object.entries(categories).map(([label, count]) => ({
-      label, count
-    }))
+    Object.entries(categories).map(([label, count]) => ({label, count}))
   );
 
   renderBars("areaChart",
-    Object.entries(areas).map(([label, count]) => ({
-      label, count
-    })).sort((a, b) => b.count - a.count).slice(0, 6)
+    Object.entries(areas)
+      .map(([label, count]) => ({label, count}))
+      .sort((a, b) => b.count - a.count)
+      .slice(0, 6)
   );
 }
 
@@ -746,8 +745,8 @@ function analyzeComplaints() {
       <div class="analysis-card">
         <h3>${escapeHTML(p.category)} — ${escapeHTML(p.area)}</h3>
         <p>${p.count} complaints found in this category and area.</p>
-        <p>${escapeHTML(categorySuggestions[p.category]?.en || categorySuggestions.Other.en)}</p>
-        <p>${escapeHTML(categorySuggestions[p.category]?.hi || categorySuggestions.Other.hi)}</p>
+        <p>${escapeHTML(categorySuggestions[p.category].en)}</p>
+        <p>${escapeHTML(categorySuggestions[p.category].hi)}</p>
       </div>
     `).join("")
     : "No recurring patterns detected yet.";
@@ -784,6 +783,6 @@ document.getElementById("filterCategory").addEventListener("change", renderRecor
 document.getElementById("filterStatus").addEventListener("change", renderRecords);
 
 updateDashboard();
-  </script>
+</script>
 </body>
 </html>
