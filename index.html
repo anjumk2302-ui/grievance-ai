@@ -4,178 +4,250 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>GrievanceAI | Smart Complaint Intelligence</title>
+<meta name="theme-color" content="#102b50">
+<title>GrievanceAI | Complaint Intelligence</title>
 
 <style>
-* {
-  margin: 0;
-  padding: 0;
-  box-sizing: border-box;
-  font-family: Arial, sans-serif;
+:root {
+  --navy:#102b50;
+  --blue:#2457a6;
+  --teal:#0d9992;
+  --bg:#f2f6fc;
+  --text:#17243a;
+  --muted:#64748b;
+  --white:#fff;
+  --border:#e1e8f0;
 }
-
+* {box-sizing:border-box;margin:0;padding:0}
+html {scroll-behavior:smooth}
 body {
-  background: #f3f6fc;
-  color: #1e293b;
+  font-family:Arial,sans-serif;
+  background:var(--bg);
+  color:var(--text);
+  line-height:1.55;
 }
-
 header {
-  background: #142b50;
-  color: white;
-  padding: 22px;
+  background:var(--navy);
+  color:white;
+  padding:25px 5%;
 }
-
-header h1 {
-  font-size: 25px;
+.header-inner {
+  max-width:1150px;
+  margin:auto;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:15px;
+  flex-wrap:wrap;
 }
-
-header p {
-  color: #cbd5e1;
-  margin-top: 7px;
+.brand {font-size:27px;font-weight:800}
+.brand-sub {color:#cbd8ec;font-size:14px}
+.header-tag {
+  background:#ffffff20;
+  border:1px solid #ffffff45;
+  padding:7px 12px;
+  border-radius:20px;
+  font-size:12px;
 }
-
 nav {
-  background: white;
-  padding: 15px;
-  display: flex;
-  gap: 20px;
-  flex-wrap: wrap;
-  border-bottom: 1px solid #ddd;
+  background:white;
+  padding:14px 5%;
+  display:flex;
+  gap:22px;
+  overflow-x:auto;
+  border-bottom:1px solid var(--border);
 }
-
 nav a {
-  color: #2454a4;
-  text-decoration: none;
-  font-weight: bold;
+  color:var(--blue);
+  text-decoration:none;
+  font-weight:bold;
+  white-space:nowrap;
 }
-
-.container {
-  max-width: 1100px;
-  margin: auto;
-  padding: 22px;
-}
-
+.container {max-width:1150px;margin:auto;padding:24px 18px}
 .hero {
-  background: linear-gradient(120deg,#2454a4,#13a5a5);
-  color: white;
-  padding: 28px;
-  border-radius: 14px;
-  margin-bottom: 22px;
+  color:white;
+  background:linear-gradient(115deg,#1b4f91,#079c9b);
+  padding:30px;
+  border-radius:17px;
+  margin-bottom:22px;
 }
-
-.hero h2 {
-  margin-bottom: 10px;
+.hero h1 {font-size:27px;margin-bottom:8px}
+.hero p {max-width:720px;color:#e7f6ff}
+.hero-label {
+  display:inline-block;
+  font-size:12px;
+  margin-top:16px;
+  padding:6px 10px;
+  border:1px solid #ffffff70;
+  border-radius:20px;
 }
-
 .stats {
-  display: grid;
-  grid-template-columns: repeat(auto-fit,minmax(150px,1fr));
-  gap: 15px;
-  margin-bottom: 22px;
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:14px;
+  margin-bottom:22px;
 }
-
-.stat, .panel {
-  background: white;
-  padding: 20px;
-  border-radius: 12px;
-  box-shadow: 0 3px 12px #0000000a;
+.stat,.panel {
+  background:white;
+  border:1px solid var(--border);
+  border-radius:14px;
+  padding:20px;
+  box-shadow:0 4px 14px #142b5009;
 }
-
-.stat h3 {
-  font-size: 27px;
-  color: #2454a4;
-  margin-bottom: 7px;
+.stat-number {font-size:30px;font-weight:800;color:var(--blue)}
+.stat-label {color:var(--muted);font-size:14px}
+.section-title {font-size:20px;margin-bottom:15px}
+.panel {margin-bottom:22px}
+.panel-intro {color:var(--muted);font-size:14px;margin-top:-8px;margin-bottom:18px}
+.form-grid {
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:0 16px;
 }
-
-.panel {
-  margin-bottom: 22px;
+.full {grid-column:1/-1}
+label {display:block;font-weight:bold;font-size:14px;margin:10px 0 5px}
+input,select,textarea {
+  width:100%;
+  padding:12px;
+  border:1px solid #cbd5e1;
+  border-radius:8px;
+  font-size:15px;
+  background:white;
+  color:var(--text);
 }
-
-.panel h2 {
-  margin-bottom: 17px;
-  font-size: 20px;
+textarea {min-height:115px;resize:vertical}
+input:focus,select:focus,textarea:focus {
+  outline:2px solid #9cc5fa;
+  border-color:var(--blue);
 }
-
-input, select, textarea {
-  width: 100%;
-  padding: 12px;
-  margin: 8px 0 15px;
-  border: 1px solid #cbd5e1;
-  border-radius: 7px;
-  font-size: 15px;
-  background: white;
-}
-
-textarea {
-  min-height: 100px;
-  resize: vertical;
-}
-
-label {
-  font-weight: bold;
-  font-size: 14px;
-}
-
 button {
-  border: none;
-  border-radius: 7px;
-  padding: 12px 20px;
-  background: #2454a4;
-  color: white;
-  font-size: 15px;
-  font-weight: bold;
-  cursor: pointer;
+  cursor:pointer;
+  border:0;
+  border-radius:8px;
+  padding:12px 17px;
+  background:var(--blue);
+  color:white;
+  font-size:14px;
+  font-weight:bold;
 }
-
-button:hover {
-  background: #173c7a;
+button:hover {filter:brightness(.92)}
+button.secondary {background:#e9f0fb;color:var(--blue)}
+button.teal {background:var(--teal)}
+button.danger {background:#a33c45}
+.actions {display:flex;gap:9px;flex-wrap:wrap;margin-top:15px}
+.notice {
+  padding:13px;
+  border-radius:9px;
+  margin-top:15px;
+  background:#e8f7f5;
+  border-left:4px solid var(--teal);
 }
-
-.result {
-  display: none;
-  background: #e9f7f5;
-  border-left: 5px solid #13a5a5;
-  padding: 18px;
-  border-radius: 8px;
-  margin-top: 18px;
-  line-height: 1.8;
+.notice.warning {background:#fff7e8;border-color:#d99725}
+.notice.error {background:#fff0f0;border-color:#c64b4b}
+.hidden {display:none}
+.pill {
+  display:inline-block;
+  background:#e8f0fc;
+  color:#2457a6;
+  border-radius:20px;
+  padding:4px 9px;
+  font-size:12px;
+  font-weight:bold;
 }
-
-.complaint {
-  border: 1px solid #e2e8f0;
-  padding: 15px;
-  border-radius: 9px;
-  margin: 12px 0;
-  line-height: 1.7;
-  overflow-wrap: anywhere;
+.pill.green {background:#e1f5eb;color:#187447}
+.pill.orange {background:#fff0d8;color:#9b5b00}
+.grid-two {
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:18px;
 }
-
-.tag {
-  display: inline-block;
-  background: #e0edff;
-  color: #2454a4;
-  padding: 4px 9px;
-  border-radius: 20px;
-  font-size: 12px;
-  margin-top: 6px;
+.bar-row {margin:13px 0}
+.bar-label {
+  display:flex;
+  justify-content:space-between;
+  gap:8px;
+  font-size:13px;
+  margin-bottom:5px;
 }
-
-.small {
-  color: #64748b;
-  font-size: 13px;
+.bar-track {
+  background:#eaf0f7;
+  border-radius:20px;
+  height:11px;
+  overflow:hidden;
 }
-
+.bar-fill {
+  height:100%;
+  background:linear-gradient(90deg,#2457a6,#10a19b);
+  border-radius:20px;
+}
+.record {
+  border:1px solid var(--border);
+  border-radius:10px;
+  padding:15px;
+  margin:12px 0;
+}
+.record-top {
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:8px;
+  flex-wrap:wrap;
+}
+.record p {margin-top:7px;overflow-wrap:anywhere}
+.record .small {font-size:12px;color:var(--muted)}
+.filters {
+  display:grid;
+  grid-template-columns:2fr 1fr 1fr;
+  gap:10px;
+  margin:12px 0;
+}
+.analysis-card {
+  background:#eaf7f5;
+  border:1px solid #c8e9e3;
+  border-radius:10px;
+  padding:15px;
+  margin:12px 0;
+}
+.analysis-card h3 {margin-bottom:8px}
+.muted {color:var(--muted);font-size:13px}
+.empty {
+  padding:20px;
+  text-align:center;
+  color:var(--muted);
+  background:#f7f9fc;
+  border-radius:9px;
+}
 footer {
-  background: #142b50;
-  color: white;
-  text-align: center;
-  padding: 22px;
-  margin-top: 30px;
+  background:var(--navy);
+  color:white;
+  text-align:center;
+  padding:25px 15px;
 }
-
-@media(max-width:600px) {
-  .container { padding: 14px; }
-  .hero { padding: 20px; }
+footer p {color:#cbd8ec;font-size:13px;margin-top:5px}
+#toast {
+  position:fixed;
+  bottom:18px;
+  left:50%;
+  transform:translateX(-50%);
+  background:#173b61;
+  color:white;
+  padding:12px 18px;
+  border-radius:9px;
+  display:none;
+  z-index:10;
+  max-width:90%;
+  box-shadow:0 4px 15px #0003;
+}
+@media(max-width:700px) {
+  .stats {grid-template-columns:1fr 1fr}
+  .grid-two {grid-template-columns:1fr}
+  .filters {grid-template-columns:1fr}
+  .form-grid {grid-template-columns:1fr}
+  .full {grid-column:auto}
+  .hero {padding:22px}
+  .hero h1 {font-size:23px}
+  .container {padding:16px 12px}
+  .stat,.panel {padding:16px}
 }
 </style>
 </head>
@@ -183,55 +255,122 @@ footer {
 <body>
 
 <header>
-  <h1>🤖 GrievanceAI</h1>
-  <p>Smart Complaint Analysis & Prevention System</p>
+  <div class="header-inner">
+    <div>
+      <div class="brand">🤖 GrievanceAI</div>
+      <div class="brand-sub">Smart Complaint Intelligence & Prevention</div>
+    </div>
+    <span class="header-tag">PROMPTWARS × DEVLINKHUB</span>
+  </div>
 </header>
 
 <nav>
   <a href="#dashboard">Dashboard</a>
   <a href="#add">Add Complaint</a>
-  <a href="#analysis">AI Analysis</a>
-  <a href="#records">Complaints</a>
+  <a href="#insights">Insights</a>
+  <a href="#records">Complaint Records</a>
 </nav>
 
-<div class="container">
+<main class="container">
 
 <section class="hero">
-  <h2>Welcome to GrievanceAI</h2>
-  <p>Detect repeated complaints, discover possible root causes
-  and improve public service delivery with intelligent analysis.</p>
+  <h1>Understand Problems. Prevent Repetition.</h1>
+  <p>GrievanceAI helps identify recurring public-service complaints, highlight affected areas and suggest preventive actions for human review.</p>
+  <span class="hero-label">Hindi + English keyword support · Demo prototype</span>
 </section>
 
-<section class="stats" id="dashboard">
-  <div class="stat">
-    <h3 id="total">0</h3>
-    <p>Total Complaints</p>
-  </div>
-
-  <div class="stat">
-    <h3 id="repeated">0</h3>
-    <p>Repeated Complaints</p>
-  </div>
-
-  <div class="stat">
-    <h3 id="departments">0</h3>
-    <p>Categories</p>
-  </div>
-
-  <div class="stat">
-    <h3 id="resolved">0</h3>
-    <p>Marked Resolved</p>
+<section id="dashboard">
+  <div class="stats">
+    <div class="stat">
+      <div class="stat-number" id="totalCount">0</div>
+      <div class="stat-label">Total Complaints</div>
+    </div>
+    <div class="stat">
+      <div class="stat-number" id="repeatCount">0</div>
+      <div class="stat-label">Repeated Complaints</div>
+    </div>
+    <div class="stat">
+      <div class="stat-number" id="patternCount">0</div>
+      <div class="stat-label">Recurring Patterns</div>
+    </div>
+    <div class="stat">
+      <div class="stat-number" id="resolvedCount">0</div>
+      <div class="stat-label">Marked Resolved</div>
+    </div>
   </div>
 </section>
 
 <section class="panel" id="add">
-  <h2>📝 Register a Complaint</h2>
+  <h2 class="section-title">📝 Register a Public-Service Complaint</h2>
+  <p class="panel-intro">Use fictional or de-identified information for this demonstration. Do not enter personal details.</p>
 
   <form id="complaintForm">
+    <div class="form-grid">
+      <div>
+        <label for="category">Complaint Category</label>
+        <select id="category" required>
+          <option value="">Select category</option>
+          <option>Water Supply</option>
+          <option>Electricity</option>
+          <option>Road Maintenance</option>
+          <option>Sanitation</option>
+          <option>Public Transport</option>
+          <option>Other</option>
+        </select>
+      </div>
 
-    <label>Complaint Category</label>
-    <select id="category" required>
-      <option value="">Select Category</option>
+      <div>
+        <label for="area">District / Area</label>
+        <input id="area" type="text" placeholder="Example: Indore" maxlength="80" required>
+      </div>
+
+      <div class="full">
+        <label for="description">Complaint Description (Hindi or English)</label>
+        <textarea id="description" maxlength="1200"
+          placeholder="Example: No water supply for three days. / तीन दिन से पानी नहीं आ रहा है।"
+          required></textarea>
+      </div>
+    </div>
+
+    <div class="actions">
+      <button type="submit">Submit Complaint</button>
+      <button type="reset" class="secondary">Clear Form</button>
+    </div>
+  </form>
+
+  <div id="submissionMessage" class="notice hidden" role="status"></div>
+</section>
+
+<section class="panel" id="insights">
+  <h2 class="section-title">🧠 Complaint Intelligence & Root-Cause Insights</h2>
+  <p class="panel-intro">Run a multilingual keyword and repeat-pattern analysis on the complaints in this demo.</p>
+
+  <div class="actions">
+    <button class="teal" id="analyzeButton">Analyze Complaints</button>
+    <button class="secondary" id="exportButton">Export CSV</button>
+  </div>
+
+  <div id="analysisOutput" class="notice hidden" aria-live="polite"></div>
+</section>
+
+<div class="grid-two">
+  <section class="panel">
+    <h2 class="section-title">📊 Complaints by Category</h2>
+    <div id="categoryChart"><div class="empty">No complaint data yet.</div></div>
+  </section>
+
+  <section class="panel">
+    <h2 class="section-title">📍 Recurring Areas</h2>
+    <div id="areaChart"><div class="empty">No complaint data yet.</div></div>
+  </section>
+</div>
+
+<section class="panel" id="records">
+  <h2 class="section-title">📋 Complaint Records</h2>
+  <div class="filters">
+    <input id="searchRecords" type="search" placeholder="Search area or description...">
+    <select id="filterCategory">
+      <option value="">All categories</option>
       <option>Water Supply</option>
       <option>Electricity</option>
       <option>Road Maintenance</option>
@@ -239,140 +378,230 @@ footer {
       <option>Public Transport</option>
       <option>Other</option>
     </select>
-
-    <label>District / Area</label>
-    <input id="area" type="text"
-      placeholder="Enter district or area" required>
-
-    <label>Complaint Description</label>
-    <textarea id="description"
-      placeholder="Describe your complaint..."
-      required></textarea>
-
-    <button type="submit">Submit Complaint</button>
-  </form>
-
-  <div class="result" id="submissionResult"></div>
-</section>
-
-<section class="panel" id="analysis">
-  <h2>🧠 Complaint Intelligence Analysis</h2>
-  <p class="small">
-    Analyze complaint patterns and identify possible service issues.
-  </p>
-  <br>
-  <button onclick="analyzeComplaints()">Analyze Complaints</button>
-
-  <div class="result" id="analysisResult"></div>
-</section>
-
-<section class="panel" id="records">
-  <h2>📋 Complaint Records</h2>
-  <div id="complaintList">
-    <p class="small">No complaints registered yet.</p>
+    <select id="filterStatus">
+      <option value="">All statuses</option>
+      <option value="open">Under Review</option>
+      <option value="resolved">Resolved</option>
+    </select>
   </div>
+  <div id="complaintList"><div class="empty">No complaints registered yet.</div></div>
 </section>
 
-</div>
+<section class="panel">
+  <h2 class="section-title">🔐 Privacy & Responsible Use</h2>
+  <p class="muted">This is a demonstration prototype. Records are stored in this browser using local storage. They are not sent to a government department or a secure central server. Do not enter names, phone numbers, addresses, identity numbers or other sensitive personal information.</p>
+  <p class="muted" style="margin-top:9px">Pattern matches and suggested causes are preliminary signals, not verified findings. A qualified human reviewer must examine evidence before any action is taken.</p>
+</section>
+
+</main>
 
 <footer>
   <h3>GrievanceAI</h3>
   <p>Technology for Better Public Service Delivery</p>
-  <p class="small">PromptWars × DevLinkHub Project</p>
+  <p>PromptWars × DevLinkHub · Prototype</p>
 </footer>
 
+<div id="toast" role="status"></div>
+
 <script>
+"use strict";
 
-let complaints = JSON.parse(
-  localStorage.getItem("grievanceData") || "[]"
-);
+const STORAGE_KEY = "grievanceData";
 
-function saveData() {
-  localStorage.setItem(
-    "grievanceData",
-    JSON.stringify(complaints)
-  );
+const categorySuggestions = {
+  "Water Supply": {
+    en: "Inspect pipelines, water distribution schedules, pumps and local supply records.",
+    hi: "पाइपलाइन, पानी के वितरण, पंप और स्थानीय सप्लाई रिकॉर्ड की जाँच करें।"
+  },
+  "Electricity": {
+    en: "Review feeder outages, transformer condition and maintenance schedules.",
+    hi: "बिजली सप्लाई, ट्रांसफॉर्मर और रखरखाव के रिकॉर्ड की जाँच करें।"
+  },
+  "Road Maintenance": {
+    en: "Inspect road condition, drainage, repair history and contractor work records.",
+    hi: "सड़क की स्थिति, नालियों और मरम्मत के रिकॉर्ड की जाँच करें।"
+  },
+  "Sanitation": {
+    en: "Review waste collection routes, cleaning schedules and service coverage.",
+    hi: "कचरा उठाने के मार्ग, सफाई के समय और सेवा की जाँच करें।"
+  },
+  "Public Transport": {
+    en: "Review route coverage, service frequency, vehicle availability and delays.",
+    hi: "बस मार्ग, सेवा के समय, वाहनों की उपलब्धता और देरी की जाँच करें।"
+  },
+  "Other": {
+    en: "Review the complaint details and consult the responsible service department.",
+    hi: "शिकायत की जानकारी देखें और संबंधित विभाग से जाँच करवाएँ।"
+  }
+};
+
+const issueTerms = [
+  ["water", "pani", "पानी", "जल", "nal", "नल", "pipeline", "पाइपलाइन"],
+  ["electricity", "power", "bijli", "बिजली", "बत्ती", "light", "voltage"],
+  ["road", "sadak", "सड़क", "गड्ढा", "pothole", "repair", "मरम्मत"],
+  ["garbage", "kachra", "कचरा", "सफाई", "cleaning", "waste", "कूड़ा"],
+  ["bus", "transport", "बस", "परिवहन", "late", "देरी", "route"]
+];
+
+const stopWords = new Set([
+  "the","a","an","is","are","was","were","for","to","of","in","on",
+  "our","my","this","that","there","and","with","from","it","has",
+  "है","हैं","का","की","के","से","में","और","को","पर","यह","था",
+  "थी","रहा","रही","हमारे","मेरा","एक"
+]);
+
+let complaints = loadComplaints();
+
+function loadComplaints() {
+  try {
+    const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]");
+    if (!Array.isArray(saved)) return [];
+    return saved.map(c => ({
+      ...c,
+      id: c.id || Date.now() + Math.random(),
+      category: c.category || "Other",
+      area: c.area || "Not specified",
+      description: c.description || "",
+      date: c.date || new Date().toLocaleString(),
+      repeated: Boolean(c.repeated),
+      resolved: Boolean(c.resolved)
+    }));
+  } catch (error) {
+    return [];
+  }
+}
+
+function saveComplaints() {
+  try {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(complaints));
+    return true;
+  } catch (error) {
+    showToast("Could not save data. Browser storage may be full.");
+    return false;
+  }
 }
 
 function escapeHTML(value) {
-  return String(value).replace(/[&<>"']/g, char => ({
-    "&": "&amp;",
-    "<": "&lt;",
-    ">": "&gt;",
-    '"': "&quot;",
-    "'": "&#039;"
-  })[char]);
+  return String(value).replace(/[&<>"']/g, ch => ({
+    "&":"&amp;",
+    "<":"&lt;",
+    ">":"&gt;",
+    '"':"&quot;",
+    "'":"&#039;"
+  })[ch]);
+}
+
+function normalize(value) {
+  return String(value || "")
+    .toLowerCase()
+    .normalize("NFKC")
+    .replace(/[^\p{L}\p{N}\s]/gu, " ")
+    .replace(/\s+/g, " ")
+    .trim();
+}
+
+function tokens(value) {
+  return normalize(value).split(" ")
+    .filter(word => word.length > 1 && !stopWords.has(word));
+}
+
+function similarity(first, second) {
+  const a = new Set(tokens(first));
+  const b = new Set(tokens(second));
+  if (!a.size || !b.size) return 0;
+
+  let common = 0;
+  a.forEach(word => {
+    if (b.has(word)) common++;
+  });
+
+  return common / new Set([...a, ...b]).size;
+}
+
+function sameArea(a, b) {
+  return normalize(a) === normalize(b);
+}
+
+function isSimilarComplaint(category, area, description) {
+  return complaints.some(old =>
+    old.category === category &&
+    sameArea(old.area, area) &&
+    similarity(old.description, description) >= 0.35
+  );
+}
+
+function detectedLanguage(text) {
+  return /[\u0900-\u097F]/.test(text) ? "Hindi / mixed" : "English / Latin";
+}
+
+function detectedIssueWords(text) {
+  const value = normalize(text);
+  return issueTerms
+    .filter(group => group.some(term => value.includes(normalize(term))))
+    .map(group => group.find(term => value.includes(normalize(term))) || group[0]);
+}
+
+function showToast(message) {
+  const toast = document.getElementById("toast");
+  toast.textContent = message;
+  toast.style.display = "block";
+  clearTimeout(showToast.timer);
+  showToast.timer = setTimeout(() => {
+    toast.style.display = "none";
+  }, 2600);
 }
 
 function updateDashboard() {
-  document.getElementById("total").textContent =
-    complaints.length;
-
-  document.getElementById("repeated").textContent =
+  document.getElementById("totalCount").textContent = complaints.length;
+  document.getElementById("repeatCount").textContent =
     complaints.filter(c => c.repeated).length;
-
-  document.getElementById("departments").textContent =
-    new Set(complaints.map(c => c.category)).size;
-
-  document.getElementById("resolved").textContent =
+  document.getElementById("resolvedCount").textContent =
     complaints.filter(c => c.resolved).length;
+  document.getElementById("patternCount").textContent =
+    getPatterns().length;
 
-  showComplaints();
+  renderRecords();
+  renderCharts();
 }
 
-function showComplaints() {
-  const list = document.getElementById("complaintList");
+function getPatterns() {
+  const groups = {};
 
-  if (complaints.length === 0) {
-    list.innerHTML = "<p class='small'>No complaints registered yet.</p>";
-    return;
-  }
+  complaints.forEach(c => {
+    const key = normalize(c.category) + "|" + normalize(c.area);
+    if (!groups[key]) {
+      groups[key] = {
+        category: c.category,
+        area: c.area,
+        count: 0,
+        descriptions: []
+      };
+    }
+    groups[key].count++;
+    groups[key].descriptions.push(c.description);
+  });
 
-  list.innerHTML = complaints.slice().reverse().map(c => `
-    <div class="complaint">
-      <strong>${escapeHTML(c.category)}</strong>
-      <span class="tag">${c.repeated ? "Repeated Pattern" : "New Complaint"}</span>
-      <p><b>Area:</b> ${escapeHTML(c.area)}</p>
-      <p><b>Description:</b> ${escapeHTML(c.description)}</p>
-      <p class="small">${escapeHTML(c.date)}</p>
-      <p><b>Status:</b> ${c.resolved ? "Resolved" : "Under Review"}</p>
-      ${!c.resolved ? `<button onclick="markResolved(${c.id})">Mark Resolved</button>` : ""}
-    </div>
-  `).join("");
-}
-
-function normalize(text) {
-  return text.toLowerCase().replace(/[^\p{L}\p{N}\s]/gu, " ")
-    .replace(/\s+/g, " ").trim();
-}
-
-function similar(a, b) {
-  const wordsA = new Set(normalize(a).split(" "));
-  const wordsB = new Set(normalize(b).split(" "));
-  wordsA.delete("");
-  wordsB.delete("");
-
-  const common = [...wordsA].filter(w => wordsB.has(w)).length;
-  const total = new Set([...wordsA, ...wordsB]).size;
-
-  return total > 0 && common / total >= 0.35;
+  return Object.values(groups)
+    .filter(group => group.count >= 2)
+    .sort((a,b) => b.count - a.count);
 }
 
 document.getElementById("complaintForm")
-.addEventListener("submit", function(e) {
-  e.preventDefault();
+.addEventListener("submit", function(event) {
+  event.preventDefault();
 
   const category = document.getElementById("category").value;
   const area = document.getElementById("area").value.trim();
   const description = document.getElementById("description").value.trim();
 
-  const duplicate = complaints.some(c =>
-    c.category === category &&
-    normalize(c.area) === normalize(area) &&
-    similar(c.description, description)
-  );
+  if (!category || !area || !description) {
+    showToast("Please complete all fields.");
+    return;
+  }
 
-  const complaint = {
+  const duplicate = isSimilarComplaint(category, area, description);
+
+  complaints.push({
     id: Date.now(),
     category,
     area,
@@ -380,109 +609,103 @@ document.getElementById("complaintForm")
     date: new Date().toLocaleString(),
     repeated: duplicate,
     resolved: false
-  };
+  });
 
-  complaints.push(complaint);
-  saveData();
-  updateDashboard();
-
-  const message = document.getElementById("submissionResult");
-  message.style.display = "block";
-
-  message.innerHTML = duplicate
-    ? "<b>⚠ Similar complaint detected!</b><br>This complaint may be part of a recurring issue. It needs human review."
-    : "<b>✓ Complaint registered successfully!</b><br>The complaint has been added for analysis.";
-
-  this.reset();
-});
-
-function analyzeComplaints() {
-  const result = document.getElementById("analysisResult");
-  result.style.display = "block";
-
-  if (complaints.length === 0) {
-    result.innerHTML = "Please register complaints before running analysis.";
+  if (!saveComplaints()) {
+    complaints.pop();
     return;
   }
 
-  const groups = {};
+  updateDashboard();
 
-  complaints.forEach(c => {
-    const key = c.category + "|" + normalize(c.area);
+  const message = document.getElementById("submissionMessage");
+  message.className = duplicate ? "notice warning" : "notice";
+  message.classList.remove("hidden");
+  message.innerHTML = duplicate
+    ? "<b>⚠ Similar complaint detected.</b><br>This may be a recurring issue. Please review it with the related records."
+    : "<b>✓ Complaint registered.</b><br>The record has been saved in this browser.";
 
-    if (!groups[key]) {
-      groups[key] = {
-        category: c.category,
-        area: c.area,
-        count: 0
-      };
-    }
+  this.reset();
+  showToast("Complaint saved successfully.");
+});
 
-    groups[key].count++;
-  });
+function renderRecords() {
+  const list = document.getElementById("complaintList");
+  const search = normalize(document.getElementById("searchRecords").value);
+  const category = document.getElementById("filterCategory").value;
+  const status = document.getElementById("filterStatus").value;
 
-  const patterns = Object.values(groups)
-    .filter(g => g.count >= 2)
-    .sort((a,b) => b.count - a.count);
+  const filtered = complaints.filter(c => {
+    const text = normalize(c.area + " " + c.description);
+    const searchMatch = !search || text.includes(search);
+    const categoryMatch = !category || c.category === category;
+    const statusMatch = !status ||
+      (status === "resolved" && c.resolved) ||
+      (status === "open" && !c.resolved);
+    return searchMatch && categoryMatch && statusMatch;
+  }).slice().reverse();
 
-  const total = complaints.length;
-
-  const suggestions = {
-    "Water Supply": "Inspect pipelines, water distribution and supply schedules.",
-    "Electricity": "Inspect power lines, transformers and maintenance records.",
-    "Road Maintenance": "Review road conditions, drainage and repair schedules.",
-    "Sanitation": "Review waste collection schedules and sanitation services.",
-    "Public Transport": "Review route coverage, vehicle availability and schedules.",
-    "Other": "Review the complaint details and consult the responsible department."
-  };
-
-  let html = `
-    <h3>📊 Analysis Summary</h3>
-    <p>Total complaints analyzed: <b>${total}</b></p>
-    <p>Recurring area/category patterns: <b>${patterns.length}</b></p>
-    <br>
-    <h3>🔍 Possible Root Causes & Recommendations</h3>
-  `;
-
-  if (patterns.length === 0) {
-    html += "<p>No repeated area/category patterns found in the current records.</p>";
-  } else {
-    patterns.forEach(p => {
-      html += `
-        <div class="complaint">
-          <b>${escapeHTML(p.category)}</b>
-          <p>Area: ${escapeHTML(p.area)}</p>
-          <p>Related complaints: ${p.count}</p>
-          <p><b>Possible cause to investigate:</b>
-          Repeated service-delivery issue in this area.</p>
-          <p><b>Preventive suggestion:</b>
-          ${escapeHTML(suggestions[p.category])}</p>
-        </div>
-      `;
-    });
+  if (!filtered.length) {
+    list.innerHTML = "<div class='empty'>No matching complaints found.</div>";
+    return;
   }
 
-  html += `
-    <br><p><b>Important:</b> These are preliminary rule-based findings,
-    not verified causes. Officers should review the evidence before
-    taking action.</p>
-  `;
-
-  result.innerHTML = html;
+  list.innerHTML = filtered.map(c => `
+    <article class="record">
+      <div class="record-top">
+        <strong>${escapeHTML(c.category)}</strong>
+        <span class="pill ${c.repeated ? "orange" : "green"}">
+          ${c.repeated ? "Repeated Pattern" : "New Complaint"}
+        </span>
+      </div>
+      <p><b>Area:</b> ${escapeHTML(c.area)}</p>
+      <p><b>Description:</b> ${escapeHTML(c.description)}</p>
+      <p class="small">Language signal: ${detectedLanguage(c.description)}</p>
+      <p class="small">${escapeHTML(c.date)}</p>
+      <p><b>Status:</b> ${c.resolved ? "Resolved" : "Under Review"}</p>
+      ${c.resolved ? "" : `<div class="actions"><button class="secondary" data-resolve="${escapeHTML(c.id)}">Mark Resolved</button></div>`}
+    </article>
+  `).join("");
 }
 
-function markResolved(id) {
-  const complaint = complaints.find(c => c.id === id);
+document.getElementById("complaintList")
+.addEventListener("click", function(event) {
+  const button = event.target.closest("[data-resolve]");
+  if (!button) return;
+
+  const id = button.getAttribute("data-resolve");
+  const complaint = complaints.find(c => String(c.id) === id);
 
   if (complaint) {
     complaint.resolved = true;
-    saveData();
+    saveComplaints();
     updateDashboard();
+    showToast("Complaint marked as resolved.");
   }
+});
+
+function renderBars(elementId, entries) {
+  const element = document.getElementById(elementId);
+
+  if (!entries.length) {
+    element.innerHTML = "<div class='empty'>No complaint data yet.</div>";
+    return;
+  }
+
+  const max = Math.max(...entries.map(item => item.count), 1);
+
+  element.innerHTML = entries.map(item => `
+    <div class="bar-row">
+      <div class="bar-label">
+        <span>${escapeHTML(item.label)}</span>
+        <b>${item.count}</b>
+      </div>
+      <div class="bar-track">
+        <div class="bar-fill" style="width:${Math.max(4, item.count / max * 100)}%"></div>
+      </div>
+    </div>
+  `).join("");
 }
 
-updateDashboard();
-
-</script>
-</body>
-</html>
+function renderCharts() {
+  cons
