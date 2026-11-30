@@ -707,7 +707,7 @@ function renderBars(elementId, entries) {
 }
 
 function renderCharts() {
-  const categories = {};
+    const categories = {};
   const areas = {};
 
   complaints.forEach(c => {
@@ -716,15 +716,71 @@ function renderCharts() {
   });
 
   renderBars("categoryChart",
-    Object.entries(categories)
-      .map(([label, count]) => ({label, count}))
-      .sort((a,b) => b.count-a.count)
+    Object.entries(categories).map(([label, count]) => ({
+      label, count
+    }))
   );
 
   renderBars("areaChart",
-    Object.entries(areas)
-      .map(([label, count]) => ({label, count}))
-      .sort((a,b) => b.count-a.count)
-      .slice(0,6)
+    Object.entries(areas).map(([label, count]) => ({
+      label, count
+    })).sort((a, b) => b.count - a.count).slice(0, 6)
   );
+}
+
+document.getElementById("analyzeButton").addEventListener("click", analyzeComplaints);
+
+function analyzeComplaints() {
+  const output = document.getElementById("analysisOutput");
+  const patterns = getPatterns();
+
+  output.classList.remove("hidden");
+
+  if (!complaints.length) {
+    output.textContent = "No complaints available for analysis.";
+    return;
   }
+
+  output.innerHTML = patterns.length
+    ? patterns.map(p => `
+      <div class="analysis-card">
+        <h3>${escapeHTML(p.category)} — ${escapeHTML(p.area)}</h3>
+        <p>${p.count} complaints found in this category and area.</p>
+        <p>${escapeHTML(categorySuggestions[p.category]?.en || categorySuggestions.Other.en)}</p>
+        <p>${escapeHTML(categorySuggestions[p.category]?.hi || categorySuggestions.Other.hi)}</p>
+      </div>
+    `).join("")
+    : "No recurring patterns detected yet.";
+}
+
+document.getElementById("exportButton").addEventListener("click", function() {
+  if (!complaints.length) {
+    showToast("No complaints to export.");
+    return;
+  }
+
+  const rows = [
+    ["Category", "Area", "Description", "Date", "Repeated", "Resolved"],
+    ...complaints.map(c => [
+      c.category, c.area, c.description, c.date, c.repeated, c.resolved
+    ])
+  ];
+
+  const csv = rows.map(row =>
+    row.map(value => `"${String(value).replace(/"/g, '""')}"`).join(",")
+  ).join("\n");
+
+  const blob = new Blob(["\uFEFF" + csv], {type: "text/csv;charset=utf-8;"});
+  const url = URL.createObjectURL(blob);
+  const link = document.createElement("a");
+  link.href = url;
+  link.download = "grievance-complaints.csv";
+  link.click();
+  URL.revokeObjectURL(url);
+});
+
+document.getElementById("searchRecords").addEventListener("input", renderRecords);
+document.getElementById("filterCategory").addEventListener("change", renderRecords);
+document.getElementById("filterStatus").addEventListener("change", renderRecords);
+
+updateDashboard();
